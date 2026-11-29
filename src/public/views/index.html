@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Cars Portal</title>
+     <link rel="stylesheet" href="/css/bootstrap.min.css">
+     <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+     {% include "header.html" %}
+     <main class="container-xl py-3">
+          <p class="m-0">Welcome to</p>
+          <h1 class="m-0">{{title | title}}</h1>
+          <article class="border p-3 shadow rounded my-5">
+               <h2>About {{title | title}}</h2>
+               <p>{{title | title}} was founded in {{company.founded}}. We are awarded as {{company.awards}}. {{company.year-company.founded}} years of experience in Cars.</p>
+               {% if company.id %}
+               <p>Publisher id : {{company.id}}</p>
+               {% endif %}
+          </article>
+          <article class="border p-3 shadow rounded my-5">
+               <h2>This month top selling cars </h2>
+               <ol>
+                    {% for i in cars %}   
+                         <li>{{ i | title }}</li>
+                    {% endfor %}    
+               </ol>
+          </article>
+          
+     </main>
+
+     {% include "footer.html" %}    
+<script type="module" src="/js/common.js"></script>     
+</body>
+</html>
