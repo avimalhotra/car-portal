@@ -14,16 +14,13 @@
           <h1 class="m-0">{{title | title}}</h1>
           <article class="border p-3 shadow rounded my-5">
                <h2>About {{title | title}}</h2>
-               <p>{{title | title}} was founded in {{company.founded}}. We are awarded as {{company.awards}}. {{company.year-company.founded}} years of experience in Cars.</p>
-               {% if company.id %}
-               <p>Publisher id : {{company.id}}</p>
-               {% endif %}
+              
           </article>
           <article class="border p-3 shadow rounded my-5">
-               <h2>This month top selling cars </h2>
+               <h2>Cars </h2>
                <ol>
                     {% for i in cars %}   
-                         <li>{{ i | title }}</li>
+                         <li>{{ i.name | title }}</li>
                     {% endfor %}    
                </ol>
           </article>
