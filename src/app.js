@@ -5,6 +5,11 @@ import path from "node:path";
 const app=express();
 const port=process.env.PORT || 8080;
 
+// Built-in middleware for parsing JSON
+app.use(express.json());
+// Built-in middleware for parsing URL-encoded data
+app.use(express.urlencoded({ extended: true }));
+
 import { mdb } from "./dao.js";
 import Car from "./models/cars.js";
 import User from "./models/users.js";
@@ -21,7 +26,10 @@ nunjucks.configure(path.resolve('src/public/views'),{
 });
 
 import carsrouter from "./routes/cars.js";
+import apirouter from "./routes/api.js";
+
 app.use("/cars", carsrouter);
+app.use("/api",apirouter);
 
 app.get("/",async (req,res)=>{
 
@@ -30,15 +38,15 @@ app.get("/",async (req,res)=>{
      res.status(200).render("index.html",{title:"cars portal", cars:cars});
 });
 
-app.get("/api/cars", async (req,res)=>{
-      const cars=await Car.find().select('name type price -_id');
+app.get("/add",(req,res)=>{
+     res.status(200).render("add.html",{title:"Add Cars"})
+})
 
-      res.status(200).send(cars);
-});
+
 
 app.get("/*splat",(req,res)=>{
      res.status(404).send(`Page Not Found, Go to <a href="/">Homepage</a>`)
-})
+});
 
 
 app.listen(port,()=>{

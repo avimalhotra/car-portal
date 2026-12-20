@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Add Cars</title>
+     <link rel="stylesheet" href="/css/bootstrap.min.css">
+     <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+     {% include "header.html" %}
+     <main class="container-xl py-3">
+          <h1 class="m-0">{{title | title}}</h1>
+          <article class="border p-3 shadow rounded my-5">
+               <h2>Add Cars Page</h2>
+
+               <form class="addcar">
+                    <div class="my-3">
+                         <table>
+                              <tr>
+                                   <td class="p-2"><label for="car"> Car :</label></td>
+                                   <td class="p-2"><input type="text" minlength="3" name="car" required id="car"></td>
+                              </tr>
+                              <tr>
+                                   <td class="p-2"><label for="type"> Type :</label></td>
+                                   <td class="p-2">
+                                        <select name="type" id="type" required>
+                                             <option selected disabled value="">--Choose Body Type--</option>
+                                             <option value="hatchback">Hatchback</option>
+                                             <option value="sedan">Sedan</option>
+                                             <option value="suv">SUV</option>
+                                             <option value="mpv">MPV</option>
+                                             <option value="coupe">Coupe</option>
+                                        </select>
+                                   </td>
+                              </tr>
+                              <tr>
+                                   <td class="p-2"><label for="price"> Price :</label></td>
+                                   <td class="p-2"><input type="number" required name="price" id="price"></td>
+                              </tr>
+                              <tr>
+                                   <td></td>
+                                   <td>
+                                        <button class="btn btn-info" type="submit">Add Cars</button>
+                                        <button class="btn btn-info" type="reset">Reset</button>
+                                        <output name="err"></output>
+                                   </td>
+                              </tr>
+                         </table>
+                    </div>
+               </form>
+               
+          </article>
+         
+          
+     </main>
+
+     {% include "footer.html" %}    
+<script type="module" src="/js/common.js"></script>     
+</body>
+</html>

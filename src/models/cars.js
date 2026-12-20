@@ -3,9 +3,6 @@ import mongoose from "mongoose";
 const Schema=mongoose.Schema;
 
 const CarSchema=new Schema({
-     // name:String,
-     // type:String,
-     // price:Number
      name:{
           type:String,
           required:true,
