@@ -1,3 +1,12 @@
+function debounce(func, delay){
+    let timer;
+    return (...args) => {
+        const context = this;
+        clearTimeout(timer);
+        timer = setTimeout(() => func.apply(context, args), delay);
+    };
+};
+
 
 if(document.querySelector(".addcar")){
      document.querySelector(".addcar").addEventListener("submit",async function(e){
@@ -20,3 +29,33 @@ if(document.querySelector(".addcar")){
      else{ this.err.textContent="Car name already added" }
 });
 }
+
+
+
+
+document.querySelector("header form input").addEventListener("input",debounce(async function(e){
+     
+     document.querySelector("#cars").innerHTML="";
+     document.querySelector(".nocar").innerHTML="";
+     const query=document.querySelector("header form input").value.trim();
+
+          const req=await fetch(`/api/search?car=${query}`);
+          const res=await req.json();
+          
+          if(res[0].error){
+                document.querySelector(".nocar").innerHTML="no car found";
+          }
+          else{
+               res.forEach((elem)=>{
+                    document.querySelector("#cars").innerHTML+=`<option>${elem.name}</option>`
+               });
+          }
+
+},500));
+
+
+document.querySelector("header form").addEventListener("submit",function(e){
+     if( document.querySelector(".nocar").textContent=="no car found"){
+          e.preventDefault();
+     }
+});

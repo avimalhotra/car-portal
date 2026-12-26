@@ -17,6 +17,17 @@ apirouter.get("/cars", async (req,res)=>{
      res.status(200).send(cars);
 });
 
+apirouter.get("/search", async (req,res)=>{
+     const car=req.query.car;
+     
+     const cars=await Car.find({name:new RegExp(car)}).select('name -_id');
+     
+     (cars.length) ? res.status(200).json(cars) : res.status(200).json([{error:"no car found"}]);
+
+
+});
+
+
 apirouter.post("/addcar", async (req,res)=>{
      const {name,type,price}=req.body;
 

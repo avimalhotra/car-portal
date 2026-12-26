@@ -18,7 +18,7 @@ app.use(express.static('src/public'));
 app.use(express.static("node_modules/bootstrap/dist"));
 
 // configure
-nunjucks.configure(path.resolve('src/public/views'),{
+nunjucks.configure(path.resolve('src/views'),{
     express:app,
     autoescape:true,
     noCache:false,
@@ -40,7 +40,16 @@ app.get("/",async (req,res)=>{
 
 app.get("/add",(req,res)=>{
      res.status(200).render("add.html",{title:"Add Cars"})
-})
+});
+
+app.get("/search",async (req,res)=>{
+     const car=req.query.car;
+
+     const cars=await Car.find({name:car}).select('name type price -_id');
+     
+     res.status(200).render("search.html",{title:"Search car",data:cars[0]});
+
+});
 
 
 
