@@ -15,8 +15,9 @@ if(document.querySelector(".addcar")){
      const name=this.car.value.trim();
      const type=this.type.value.trim();
      const price=this.price.valueAsNumber;
+     const brand=this.brand.value.trim();
 
-     const car={name:name, type:type, price:price};
+     const car={name:name, type:type, price:price, brand:brand};
 
      const req=await fetch("/api/addcar",{
           method:"POST",
@@ -26,10 +27,9 @@ if(document.querySelector(".addcar")){
      const res= await req.json();
 
      if(res.status=="success"){ this.err.textContent="Car Added" }
-     else{ this.err.textContent="Car name already added" }
+     else{ this.err.textContent=res.status }
 });
 }
-
 
 
 

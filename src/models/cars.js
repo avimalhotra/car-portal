@@ -22,7 +22,11 @@ const CarSchema=new Schema({
           min:0,
           max:100000000,
      }
-},{collection:"suzuki"});
+     ,brand:{ 
+          type: Schema.Types.ObjectId, 
+          ref: 'Brands'
+      }
+},{collection:"democars"});
 
 const Car=mongoose.model("Car",CarSchema);
 

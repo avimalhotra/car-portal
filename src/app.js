@@ -12,6 +12,7 @@ app.use(express.urlencoded({ extended: true }));
 
 import { mdb } from "./dao.js";
 import Car from "./models/cars.js";
+import Brands from "./models/brands.js";
 import User from "./models/users.js";
 
 app.use(express.static('src/public'));
@@ -33,7 +34,7 @@ app.use("/api",apirouter);
 
 app.get("/",async (req,res)=>{
 
-     const cars=await Car.find().select('name -_id');
+     const cars=await Car.find().select('name -_id').limit(10);
           
      res.status(200).render("index.html",{title:"cars portal", cars:cars});
 });
@@ -42,15 +43,21 @@ app.get("/add",(req,res)=>{
      res.status(200).render("add.html",{title:"Add Cars"})
 });
 
+app.get("/brands",async (req,res)=>{
+     const brands=await Brands.find().select('name -_id');
+;
+     res.status(200).render("brands.html",{title:"Add Car Brands", brands:brands})
+});
+
+
 app.get("/search",async (req,res)=>{
      const car=req.query.car;
 
-     const cars=await Car.find({name:car}).select('name type price -_id');
+     const cars=await Car.find({name:car}).select('name type price brand -_id').populate('brand','name -_id');
      
      res.status(200).render("search.html",{title:"Search car",data:cars[0]});
 
 });
-
 
 
 app.get("/*splat",(req,res)=>{

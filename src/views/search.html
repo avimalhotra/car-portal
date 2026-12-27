@@ -12,7 +12,8 @@
      <main class="container-xl py-3">
           <h1 class="m-0">{{title | title}}</h1>
           <article class="border p-3 shadow rounded my-5">
-               <h2>{{ data.name }}</h2>
+               <h2>{{ data.name | title }}</h2>
+               <h3>Brand: {{data.brand.name  | title }}</h3>
                <p>Body Type: {{data.type}}</p>
                <p>Price: {{data.price}}</p>
                

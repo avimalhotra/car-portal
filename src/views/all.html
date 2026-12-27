@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>All Cars</title>
+     <link rel="stylesheet" href="/css/bootstrap.min.css">
+     <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+     {% include "header.html" %}
+     <main class="container-xl py-3">
+          <h1 class="m-0">{{title | title}}</h1>
+          <article class="border p-3 shadow rounded my-5">
+               <h2>View All cars</h2>
+
+               <table class="table table-bordered">
+                    <thead>
+                         <tr>
+                              <th>Name</th>
+                              <th>Brand</th>
+                              <th>Type</th>
+                              <th>Price</th>
+                         </tr>
+                    </thead>
+                    <tbody>
+                     {% for i in cars %}   
+                         <tr>
+                              <td>{{ i.name | title }}</td>
+                              <td>{{ i.brand.name | title }}</td>
+                              <td>{{ i.type | title }}</td>
+                              <td>{{ i.price }}</td>
+                         </tr>
+                    {% endfor %}  
+                    </tbody>
+               </table>
+
+          </article>
+         
+          
+     </main>
+
+     {% include "footer.html" %}    
+<script type="module" src="/js/common.js"></script>     
+</body>
+</html>
